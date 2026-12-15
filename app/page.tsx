@@ -82,7 +82,7 @@ export default function Home() {
         <p className="nav-caption">القائمة الرئيسية</p>
         <nav>{nav.map((item) => {
           const Icon = item.icon;
-          return <a key={item.title} className={item.active ? "nav-item active" : "nav-item"} href="#" onClick={e => e.preventDefault()}><Icon size={18}/><span>{item.title}</span>{item.active && <i/>}</a>;
+          return <a key={item.title} className={item.active ? "nav-item active" : "nav-item"} href={item.title === "المبيعات" ? "/sales" : "#"} onClick={e => { if (item.title !== "المبيعات") e.preventDefault(); }}><Icon size={18}/><span>{item.title}</span>{item.active && <i/>}</a>;
         })}</nav>
         <div className="sidebar-bottom"><div className="secure"><LockKeyhole size={17}/><span>حماية وعزل بيانات الشركات</span></div><small>الإصدار التأسيسي 0.1.0</small></div>
       </aside>
@@ -144,7 +144,7 @@ function Stat({icon,label,value,note}:{icon:React.ReactNode,label:string,value:s
   return <article className="stat-card"><div className="stat-top"><span>{label}</span><i>{icon}</i></div><strong>{value}</strong><small>{note}</small></article>;
 }
 function Quick({icon,title,desc}:{icon:React.ReactNode,title:string,desc:string}) {
-  return <button className="quick-item" onClick={() => {}}><i>{icon}</i><span><b>{title}</b><small>{desc}</small></span><ChevronLeft size={16}/></button>;
+  return <button className="quick-item" onClick={() => { if (title === "فاتورة مبيعات") window.location.href = "/sales"; }}><i>{icon}</i><span><b>{title}</b><small>{desc}</small></span><ChevronLeft size={16}/></button>;
 }
 function Status({label,value,ok=false}:{label:string,value:string,ok?:boolean}) {
   return <div className="status-row"><span>{label}</span><b className={ok ? "status-ok" : ""}>{value}</b></div>;
