@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, FilePlus2, LoaderCircle, Plus, Search, Trash2 } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import "./sales.css";
 
 type Company = { id: string; name: string; base_currency: string };
 type Branch = { id: string; name: string };
